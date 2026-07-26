@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "Страница в Markdown",
+  "version": "1.0.0",
+  "description": "Сохраняет текущую страницу в один .md файл: с медиа или без, с очисткой невидимых элементов и опциональной загрузкой без JavaScript. Показывает вес файла ещё до скачивания.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "downloads",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Сохранить страницу в Markdown",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "page-to-markdown@local.extension",
+      "strict_min_version": "78.0"
+    }
+  }
+}

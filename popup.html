@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Страница → Markdown</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <header class="brand">
+    <svg class="brand-icon" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+      <rect x="3" y="3" width="34" height="34" rx="8" fill="var(--stamp)"/>
+      <path d="M11 13h18M11 20h18M11 27h11" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="30.5" cy="27" r="4.6" fill="var(--paper)"/>
+      <path d="M28.6 27l1.3 1.3 2.2-2.4" stroke="var(--stamp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <div>
+      <div class="brand-title">Страница → Markdown</div>
+      <div class="brand-sub">Один файл. Без лишнего. Готово для нейросети.</div>
+    </div>
+  </header>
+
+  <section class="scale" id="scale" aria-live="polite">
+    <div class="scale-top">
+      <span class="scale-label">Вес файла</span>
+      <span class="scale-status" id="scaleStatus"></span>
+    </div>
+    <div class="scale-value" id="sizeValue">—</div>
+    <div class="scale-sub" id="tokensValue">≈ — токенов для нейросети</div>
+  </section>
+
+  <div class="options">
+    <div class="section-title">Что включать</div>
+
+    <label class="option">
+      <input type="checkbox" id="opt-media">
+      <span class="option-mark" aria-hidden="true"></span>
+      <span class="option-body">
+        <span class="option-title">Изображения (встроить в файл)</span>
+        <span class="option-caption">Картинки кодируются в base64 прямо внутри .md — файл станет самодостаточным, но заметно тяжелее.</span>
+      </span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" id="opt-links" checked>
+      <span class="option-mark" aria-hidden="true"></span>
+      <span class="option-body">
+        <span class="option-title">Сохранять ссылки</span>
+        <span class="option-caption">Если выключить — останется только текст ссылок, без URL. Меньше «шума» для нейросети.</span>
+      </span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" id="opt-metadata" checked>
+      <span class="option-mark" aria-hidden="true"></span>
+      <span class="option-body">
+        <span class="option-title">Заголовок с источником</span>
+        <span class="option-caption">В начало файла добавятся название страницы, ссылка и дата сохранения.</span>
+      </span>
+    </label>
+
+    <div class="section-title">Как обрабатывать</div>
+
+    <label class="option">
+      <input type="checkbox" id="opt-invisible" checked>
+      <span class="option-mark" aria-hidden="true"></span>
+      <span class="option-body">
+        <span class="option-title">Скрывать невидимые элементы</span>
+        <span class="option-caption">Не включать блоки с display:none, visibility:hidden, hidden, aria-hidden.</span>
+      </span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" id="opt-nojs">
+      <span class="option-mark" aria-hidden="true"></span>
+      <span class="option-body">
+        <span class="option-title">Без JavaScript (исходный HTML)</span>
+        <span class="option-caption">Загрузить страницу заново «как с сервера», без изменений скриптами. Может не сработать на сайтах-одностраничниках (SPA).</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="filename-row">
+    <label for="filename">Имя файла</label>
+    <div class="filename-input-wrap">
+      <input type="text" id="filename" spellcheck="false">
+      <span class="ext">.md</span>
+    </div>
+  </div>
+
+  <ul class="warnings" id="warnings" hidden></ul>
+
+  <div class="error" id="error" hidden></div>
+
+  <button id="downloadBtn" class="download-btn">Скачать .md</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
